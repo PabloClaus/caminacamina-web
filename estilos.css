@@ -482,3 +482,25 @@ footer a { color: var(--texto-2); }
   section { padding: 56px 0; }
   .contacto { padding: 24px; }
 }
+
+/* Gratis y Premium */
+.premium { color: var(--naranja); font-weight: 700; white-space: nowrap; }
+.tabla-planes { overflow-x: auto; margin-top: 28px; border: 1px solid var(--borde); border-radius: var(--radio); }
+.tabla-planes table { width: 100%; border-collapse: collapse; font-size: 16px; min-width: 520px; }
+.tabla-planes th, .tabla-planes td { padding: 14px 18px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--borde); }
+.tabla-planes tbody tr:last-child th, .tabla-planes tbody tr:last-child td { border-bottom: 0; }
+.tabla-planes thead th { font-size: 18px; background: var(--fondo-2); }
+.tabla-planes thead th small { display: block; font-size: 13px; font-weight: 600; color: var(--texto-2); }
+.tabla-planes tbody th { font-weight: 600; width: 40%; }
+.tabla-planes td { color: var(--texto-2); width: 30%; }
+.tabla-planes .col-premium { color: var(--naranja); background: var(--naranja-suave); }
+.tabla-planes tbody td:last-child { background: color-mix(in srgb, var(--naranja-suave) 45%, transparent); }
+.tabla-planes td.no { color: var(--borde); }
+.nota-premium { margin-top: 16px; color: var(--texto-2); font-size: 15px; }
+.tabla-planes td.si { color: var(--naranja); font-weight: 800; font-size: 19px; }
+@media (max-width: 600px) {
+  .tabla-planes table { min-width: 0; font-size: 14px; }
+  .tabla-planes th, .tabla-planes td { padding: 10px 8px; }
+  .tabla-planes thead th { font-size: 15px; }
+  .tabla-planes tbody th { width: 38%; }
+}
