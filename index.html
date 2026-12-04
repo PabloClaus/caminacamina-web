@@ -366,10 +366,18 @@
     }
     function ir(i) {
       i = (i + diapos.length) % diapos.length;
-      // A la de al lado, deslizando; más lejos (de la última a la primera), de un salto: si no, el
-      // navegador a veces corta el deslizamiento a mitad de camino.
-      var salto = Math.abs(i - actual) > 1;
-      pista.scrollTo({ left: i * pista.clientWidth, behavior: salto ? "auto" : "smooth" });
+      // A la de al lado, deslizando. Más lejos (de la última a la primera) no se desliza, porque el
+      // navegador a veces corta el deslizamiento a mitad de camino: se funde a blanco, salta y vuelve.
+      if (Math.abs(i - actual) <= 1) {
+        pista.scrollTo({ left: i * pista.clientWidth, behavior: "smooth" });
+      } else {
+        pista.style.transition = "opacity .2s ease";
+        pista.style.opacity = "0";
+        setTimeout(function () {
+          pista.scrollTo({ left: i * pista.clientWidth, behavior: "auto" });
+          pista.style.opacity = "1";
+        }, 200);
+      }
       marcar(i);
     }
     c.querySelectorAll(".flecha").forEach(function (f) {
