@@ -92,7 +92,11 @@ a { color: var(--naranja); }
 
 .marca { white-space: nowrap; }
 
-/* Notebooks: si el menú no entra junto a los botones de café (hasta ~1300 px), se esconde (está todo más abajo). */
+/* El menú y los botones de café no entran en 1080 px: en pantallas anchas la barra de arriba se
+   estira 80 px de cada lado; más angostas, el menú se esconde (está todo más abajo). */
+@media (min-width: 1301px) {
+  .portada .barra { margin-inline: -80px; }
+}
 @media (max-width: 1300px) {
   .barra nav { display: none; }
   .cafes { margin-left: auto; }
