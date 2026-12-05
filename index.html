@@ -12,7 +12,7 @@
   <meta property="og:url" content="https://caminacamina.com/">
   <link rel="icon" href="favicon.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="stylesheet" href="estilos.css?v=20261204">
+  <link rel="stylesheet" href="estilos.css?v=20261205">
 </head>
 <body>
 
@@ -105,6 +105,42 @@
         <p>Un widget con lo que toca hoy y otro con tu mascota, para salir a caminar con un toque.</p>
       </div>
     </div>
+  </div>
+</section>
+
+<section id="escuchar" class="suave">
+  <div class="ancho">
+    <h2>Escuchá cómo suena</h2>
+    <p class="intro">Una caminata en veinte segundos: lo que te dice la voz al salir, en cada kilómetro, en un tramo más rápido y al terminar.</p>
+    <div class="voces">
+      <div class="voz" data-src="audio/muestra-malena.mp3?v=3">
+        <button type="button" class="play" aria-label="Escuchar a Malena"><span class="icono-play" aria-hidden="true"></span></button>
+        <div class="voz-datos">
+          <div class="voz-nombre"><strong>Malena</strong> <span class="gratis">Gratis</span></div>
+          <div class="voz-avance" aria-hidden="true"><span></span></div>
+        </div>
+      </div>
+      <div class="voz" data-src="audio/muestra-tomas.mp3?v=3">
+        <button type="button" class="play" aria-label="Escuchar a Tomás"><span class="icono-play" aria-hidden="true"></span></button>
+        <div class="voz-datos">
+          <div class="voz-nombre"><strong>Tomás</strong> <span class="premium">★ Premium</span></div>
+          <div class="voz-avance" aria-hidden="true"><span></span></div>
+        </div>
+      </div>
+      <div class="voz" data-src="audio/muestra-faraon.mp3?v=3">
+        <button type="button" class="play" aria-label="Escuchar a El Faraón"><span class="icono-play" aria-hidden="true"></span></button>
+        <div class="voz-datos">
+          <div class="voz-nombre"><strong>El Faraón</strong> <span class="premium">★ Premium</span></div>
+          <div class="voz-avance" aria-hidden="true"><span></span></div>
+        </div>
+      </div>
+    </div>
+    <ol class="momentos">
+      <li><b>Al salir</b>«¡Vamos! ¡A caminar!»</li>
+      <li><b>En cada kilómetro</b>«Kilómetro 1. ¡Vas muy bien! Cada paso cuenta.»</li>
+      <li><b>En un tramo</b>«Ahora más rápido. ¡Metele!»</li>
+      <li><b>Al terminar</b>«Caminata terminada. Caminaste 3,2 kilómetros. Hoy batiste un récord. ¡Tu mascota comió!»</li>
+    </ol>
   </div>
 </section>
 
@@ -403,6 +439,34 @@
   }
   window.addEventListener("hashchange", abrirPregunta);
   abrirPregunta();
+
+// Ejemplos de las voces: suena uno a la vez, con la barra de avance.
+document.querySelectorAll('.voz').forEach(function (voz) {
+  var audio = new Audio();
+  audio.preload = 'none';
+  var boton = voz.querySelector('.play');
+  var barra = voz.querySelector('.voz-avance span');
+  var nombre = voz.querySelector('strong').textContent;
+  function marcar(sonando) {
+    voz.classList.toggle('sonando', sonando);
+    boton.setAttribute('aria-label', (sonando ? 'Pausar a ' : 'Escuchar a ') + nombre);
+  }
+  boton.addEventListener('click', function () {
+    if (!audio.src) audio.src = voz.dataset.src;
+    if (audio.paused) {
+      document.querySelectorAll('.voz.sonando .play').forEach(function (b) { b.click(); });
+      audio.play();
+    } else {
+      audio.pause();
+    }
+  });
+  audio.addEventListener('play', function () { marcar(true); });
+  audio.addEventListener('pause', function () { marcar(false); });
+  audio.addEventListener('ended', function () { audio.currentTime = 0; barra.style.width = '0'; });
+  audio.addEventListener('timeupdate', function () {
+    if (audio.duration) barra.style.width = (100 * audio.currentTime / audio.duration) + '%';
+  });
+});
 </script>
 
 </body>
