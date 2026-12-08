@@ -403,7 +403,28 @@ section:not(.gris) .tarjeta { background: var(--fondo-2); border-color: transpar
 }
 
 /* Preguntas. */
-.preguntas { display: grid; gap: 12px; max-width: 760px; }
+.preguntas { display: grid; gap: 12px; }
+
+/* Preguntas frecuentes agrupadas por tema: dos columnas en la compu, una en el celular. */
+.preguntas-grupos {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 36px 32px;
+  align-items: start;
+}
+
+.grupo h3 {
+  margin: 0 0 12px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: .6px;
+  text-transform: uppercase;
+  color: var(--naranja);
+}
+
+@media (max-width: 800px) {
+  .preguntas-grupos { grid-template-columns: 1fr; gap: 28px; }
+}
 
 details {
   background: var(--fondo);
