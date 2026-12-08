@@ -189,6 +189,53 @@ a { color: var(--naranja); }
 
 .telefono img { aspect-ratio: 1080 / 1500; object-fit: cover; object-position: top; }
 
+/* Portada: de fondo, el video de una caminata real, con un velo para que el texto se lea. */
+/* El menú queda sobre el naranja de siempre; abajo, la escena con el video ocupa casi toda la pantalla. */
+.escena {
+  position: relative;
+  isolation: isolate;
+  margin-top: 24px;
+  min-height: min(82vh, 800px);
+  display: flex;
+}
+
+.escena > .ancho { display: flex; flex-direction: column; }
+
+.portada-cuerpo { flex: 1; }
+
+.fondo-video {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #3A1A05;
+}
+
+.fondo-video { overflow: hidden; }
+
+/* Un poco desenfocado: se siente el movimiento sin que distraiga del texto. El zoom tapa los bordes borrosos. */
+.fondo-video video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: blur(3px);
+  transform: scale(1.04);
+}
+
+.fondo-video .alta { display: none; }
+
+/* El velo: oscuro del lado del texto, más liviano del lado del teléfono, con el naranja de la marca. */
+.fondo-video::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(40, 16, 2, .82) 0%, rgba(40, 16, 2, .55) 45%, rgba(232, 93, 4, .25) 100%),
+    linear-gradient(0deg, rgba(232, 93, 4, .35), rgba(232, 93, 4, 0) 40%);
+}
+
+.portada h1 span { color: var(--naranja-claro); }
+
 /* Secciones. */
 section { padding: 72px 0; }
 
@@ -543,4 +590,13 @@ section.suave { background: var(--naranja-suave); }
   .tabla-planes th, .tabla-planes td { padding: 10px 8px; }
   .tabla-planes thead th { font-size: 15px; }
   .tabla-planes tbody th { width: 38%; }
+}
+
+/* En pantallas angostas el fondo es el video vertical, y el velo va de arriba (texto) hacia abajo. */
+@media (max-width: 700px) {
+  .fondo-video .ancha { display: none; }
+  .fondo-video .alta { display: block; }
+  .fondo-video::after {
+    background: linear-gradient(180deg, rgba(40, 16, 2, .80) 0%, rgba(40, 16, 2, .55) 55%, rgba(232, 93, 4, .30) 100%);
+  }
 }

@@ -34,7 +34,22 @@
         <a href="https://ko-fi.com/pabloclaus" rel="noopener" target="_blank" title="Buy me a coffee at ko-fi.com (desde otros países)"><img src="img/kofi.png" alt="" width="24" height="20"> Buy me a coffee</a>
       </div>
     </div>
+  </div>
 
+  <!-- Debajo del menú naranja, la escena: el video de fondo y, encima, el título y el teléfono. -->
+  <div class="escena">
+    <!-- De fondo, caminatas reales grabadas con el teléfono (sin sonido, en loop): ancho en la compu, alto en el celular. -->
+    <div class="fondo-video" aria-hidden="true">
+      <video class="ancha" autoplay muted loop playsinline preload="metadata" poster="img/caminata-ancha.jpg">
+        <source src="video/caminata-ancha.webm" type="video/webm">
+        <source src="video/caminata-ancha.mp4" type="video/mp4">
+      </video>
+      <video class="alta" autoplay muted loop playsinline preload="metadata" poster="img/caminata-alta.jpg">
+        <source src="video/caminata-alta.webm" type="video/webm">
+        <source src="video/caminata-alta.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="ancho">
     <div class="portada-cuerpo">
       <div>
         <h1>Caminá <span>Caminá</span></h1>
@@ -50,8 +65,25 @@
         <img src="img/inicio.webp" alt="Pantalla de inicio de Caminá Caminá: el reto del día, la caminata que toca y la mascota" width="540" height="1080">
       </div>
     </div>
+    </div>
   </div>
 </header>
+<script>
+  // Solo corre el video que se ve (el ancho o el alto), así no se bajan los dos.
+  // Si la persona pidió menos movimiento en su equipo, queda la primera imagen quieta.
+  (() => {
+    const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const videos = document.querySelectorAll('.fondo-video video');
+    const elegir = () => videos.forEach(v => {
+      const visible = getComputedStyle(v).display !== 'none';
+      if (visible && !quieto) { if (v.preload !== 'auto') { v.preload = 'auto'; v.load(); } v.play().catch(() => {}); }
+      else v.pause();
+    });
+    videos.forEach(v => { v.removeAttribute('autoplay'); v.preload = 'none'; });
+    elegir();
+    matchMedia('(max-width: 700px)').addEventListener('change', elegir);
+  })();
+</script>
 
 <main>
 
@@ -299,7 +331,7 @@
       </details>
       <details id="de-a-dos">
         <summary>¿Puedo caminar con otra persona?</summary>
-        <p>Sí, con Caminar juntos, en Inicio. Los dos necesitan la app y estar cerca: los teléfonos se conectan directo entre ellos, por Bluetooth o wifi, sin internet ni cuentas. Cualquiera toca Empezar y arrancan las dos caminatas a la vez; si uno termina, terminan los dos. Durante la caminata ves cuánto lleva el otro y su mascota, y las voces de los dos teléfonos se turnan para no pisarse. Al final, cuántas caminatas llevan juntos. También pueden elegir un recorrido famoso para hacer entre los dos: avanza solo con lo que caminan juntos.</p>
+        <p>Sí, con Caminar con alguien, en Inicio. Los dos necesitan la app y estar cerca: los teléfonos se conectan directo entre ellos, por Bluetooth o wifi, sin internet ni cuentas. Cualquiera toca Empezar y arrancan las dos caminatas a la vez; si uno termina, terminan los dos. Durante la caminata ves cuánto lleva el otro y su mascota, y las voces de los dos teléfonos se turnan para no pisarse. Al final, cuántas caminatas llevan juntos. También pueden elegir un recorrido famoso para hacer entre los dos: avanza solo con lo que caminan juntos.</p>
       </details>
       <details>
         <summary>¿Cuenta los pasos?</summary>
