@@ -12,7 +12,7 @@
   <meta property="og:url" content="https://caminacamina.com/">
   <link rel="icon" href="favicon.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="stylesheet" href="estilos.css?v=20261208">
+  <link rel="stylesheet" href="estilos.css?v=20261209">
 </head>
 <body>
 
@@ -36,19 +36,9 @@
     </div>
   </div>
 
-  <!-- Debajo del menú naranja, la escena: el video de fondo y, encima, el título y el teléfono. -->
+  <!-- Debajo del menú, el título a la izquierda y, a la derecha, una caminata real en una ventana
+       (no de fondo: a pantalla completa el camino avanzando mareaba) con el teléfono encima. -->
   <div class="escena">
-    <!-- De fondo, caminatas reales grabadas con el teléfono (sin sonido, en loop): ancho en la compu, alto en el celular. -->
-    <div class="fondo-video" aria-hidden="true">
-      <video class="ancha" autoplay muted loop playsinline preload="metadata" poster="img/caminata-ancha.jpg">
-        <source src="video/caminata-ancha.webm" type="video/webm">
-        <source src="video/caminata-ancha.mp4" type="video/mp4">
-      </video>
-      <video class="alta" autoplay muted loop playsinline preload="metadata" poster="img/caminata-alta.jpg">
-        <source src="video/caminata-alta.webm" type="video/webm">
-        <source src="video/caminata-alta.mp4" type="video/mp4">
-      </video>
-    </div>
     <div class="ancho">
     <div class="portada-cuerpo">
       <div>
@@ -61,27 +51,27 @@
         </a>
         <p class="sin-publicidad">Lo básico es gratis · Sin publicidad que interrumpa, ni ahora ni nunca</p>
       </div>
-      <div class="telefono">
-        <img src="img/inicio.webp" alt="Pantalla de inicio de Caminá Caminá: el reto del día, la caminata que toca y la mascota" width="540" height="1080">
+      <div class="vista">
+        <div class="ventana-video" aria-hidden="true">
+          <video autoplay muted loop playsinline preload="metadata" poster="img/caminata-ventana.jpg">
+            <source src="video/caminata-ventana.webm" type="video/webm">
+            <source src="video/caminata-ventana.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="telefono">
+          <img src="img/inicio.webp" alt="Pantalla de inicio de Caminá Caminá: el reto del día, la caminata que toca y la mascota" width="540" height="1080">
+        </div>
       </div>
     </div>
     </div>
   </div>
 </header>
 <script>
-  // Solo corre el video que se ve (el ancho o el alto), así no se bajan los dos.
-  // Si la persona pidió menos movimiento en su equipo, queda la primera imagen quieta.
+  // El video de la caminata: si la persona pidió menos movimiento en su equipo, queda la primera imagen quieta.
   (() => {
-    const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const videos = document.querySelectorAll('.fondo-video video');
-    const elegir = () => videos.forEach(v => {
-      const visible = getComputedStyle(v).display !== 'none';
-      if (visible && !quieto) { if (v.preload !== 'auto') { v.preload = 'auto'; v.load(); } v.play().catch(() => {}); }
-      else v.pause();
-    });
-    videos.forEach(v => { v.removeAttribute('autoplay'); v.preload = 'none'; });
-    elegir();
-    matchMedia('(max-width: 700px)').addEventListener('change', elegir);
+    const v = document.querySelector('.ventana-video video');
+    if (!v) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); }
   })();
 </script>
 

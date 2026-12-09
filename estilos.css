@@ -189,52 +189,48 @@ a { color: var(--naranja); }
 
 .telefono img { aspect-ratio: 1080 / 1500; object-fit: cover; object-position: top; }
 
-/* Portada: de fondo, el video de una caminata real, con un velo para que el texto se lea. */
-/* El menú queda sobre el naranja de siempre; abajo, la escena con el video ocupa casi toda la pantalla. */
-.escena {
+/* Portada: a la derecha, una caminata real en una ventana (a pantalla completa mareaba), y el
+   teléfono con la app asomando por abajo, encima de la esquina de la ventana. */
+.escena { margin-top: 24px; }
+
+.vista {
   position: relative;
-  isolation: isolate;
-  margin-top: 24px;
-  min-height: min(82vh, 800px);
+  align-self: stretch;
   display: flex;
+  justify-content: flex-end;
+  align-items: flex-start;
+  min-height: 560px;
 }
 
-.escena > .ancho { display: flex; flex-direction: column; }
-
-.portada-cuerpo { flex: 1; }
-
-.fondo-video {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
+.ventana-video {
+  width: min(430px, 100%);
+  aspect-ratio: 4 / 5;
+  border-radius: 28px;
+  overflow: hidden;
   background: #3A1A05;
+  box-shadow: 0 18px 50px rgba(58, 26, 5, .35);
+  margin-top: 8px;
 }
 
-.fondo-video { overflow: hidden; }
-
-/* Un poco desenfocado: se siente el movimiento sin que distraiga del texto. El zoom tapa los bordes borrosos. */
-.fondo-video video {
+/* Un poco desenfocado: se ve que es una caminata real sin que el ojo siga cada detalle. El zoom tapa
+   los bordes borrosos. */
+.ventana-video video {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
-  filter: blur(3px);
+  filter: blur(2.5px);
   transform: scale(1.04);
 }
 
-.fondo-video .alta { display: none; }
-
-/* El velo: oscuro del lado del texto, más liviano del lado del teléfono, con el naranja de la marca. */
-.fondo-video::after {
-  content: "";
+/* El teléfono pisa solo el borde izquierdo de la ventana: así se ve casi todo el video. */
+.vista .telefono {
   position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(90deg, rgba(40, 16, 2, .82) 0%, rgba(40, 16, 2, .55) 45%, rgba(232, 93, 4, .25) 100%),
-    linear-gradient(0deg, rgba(232, 93, 4, .35), rgba(232, 93, 4, 0) 40%);
+  right: calc(min(430px, 100%) - 90px);
+  bottom: 0;
+  width: min(220px, 45%);
+  margin: 0;
 }
-
-.portada h1 span { color: var(--naranja-claro); }
 
 /* Secciones. */
 section { padding: 72px 0; }
@@ -613,11 +609,10 @@ section.suave { background: var(--naranja-suave); }
   .tabla-planes tbody th { width: 38%; }
 }
 
-/* En pantallas angostas el fondo es el video vertical, y el velo va de arriba (texto) hacia abajo. */
+/* En pantallas angostas: la ventana debajo del texto, a todo el ancho, y el teléfono más chico. */
 @media (max-width: 700px) {
-  .fondo-video .ancha { display: none; }
-  .fondo-video .alta { display: block; }
-  .fondo-video::after {
-    background: linear-gradient(180deg, rgba(40, 16, 2, .80) 0%, rgba(40, 16, 2, .55) 55%, rgba(232, 93, 4, .30) 100%);
-  }
+  .portada-cuerpo { grid-template-columns: 1fr; }
+  .vista { min-height: 0; padding-bottom: 0; }
+  .ventana-video { width: 100%; aspect-ratio: 1 / 1; margin: 0 0 120px; }
+  .vista .telefono { width: 160px; right: auto; left: -4px; }
 }
