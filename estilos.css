@@ -232,9 +232,10 @@ a { color: var(--naranja); }
 /* El teléfono pisa solo el borde izquierdo de la ventana: así se ve casi todo el video. */
 .vista .telefono {
   position: absolute;
-  right: calc(min(430px, 100%) - 90px);
+  /* Sin salirse de su columna, para no tapar el texto en pantallas medianas. */
+  right: min(calc(min(430px, 100%) - 110px), calc(100% - min(280px, 55%)));
   bottom: 0;
-  width: min(220px, 45%);
+  width: min(280px, 55%);
   margin: 0;
 }
 
@@ -620,5 +621,5 @@ section.suave { background: var(--naranja-suave); }
   .portada-cuerpo { grid-template-columns: 1fr; }
   .vista { min-height: 0; padding-bottom: 0; }
   .ventana-video { width: 100%; aspect-ratio: 1 / 1; margin: 0 0 120px; }
-  .vista .telefono { width: 160px; right: auto; left: -4px; }
+  .vista .telefono { width: 190px; right: auto; left: -4px; }
 }
