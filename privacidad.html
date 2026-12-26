@@ -7,7 +7,7 @@
   <meta name="description" content="Qué datos usa Caminá Caminá y qué hace con ellos: todo se guarda en tu teléfono.">
   <meta name="theme-color" content="#E85D04">
   <link rel="icon" href="favicon.png">
-  <link rel="stylesheet" href="estilos.css?v=20261211b">
+  <link rel="stylesheet" href="estilos.css?v=20261209">
 </head>
 <body>
 <header class="cabecera-simple">
@@ -18,13 +18,13 @@
 <main class="ancho texto">
 <!-- Generada desde docs/politica-de-privacidad.md con web/generar_privacidad.py: no editar a mano. -->
 <h1>Política de privacidad de Caminá Caminá</h1>
-<p class="fecha">Última actualización: 2 de diciembre de 2026 (versión 2.2)</p>
+<p class="fecha">Última actualización: 26 de diciembre de 2026</p>
 <p>Caminá Caminá es una app para registrar caminatas. Esta política explica qué datos usa la app y qué hace con ellos.</p>
 <h2>Qué datos usa la app</h2>
 <ul>
   <li><strong>Ubicación (GPS).</strong> Mientras hay una caminata en curso, la app usa la ubicación precisa del teléfono para medir distancia, ritmo y recorrido. Lo hace solo durante la caminata, con un aviso visible en la barra de notificaciones.</li>
   <li><strong>Zona aproximada, para el clima (opcional).</strong> Para mostrar el clima, la app usa una ubicación aproximada: la última que ya conoce el teléfono o la de la última caminata, redondeada a unos 1 km. No prende el GPS para esto ni sigue la ubicación en segundo plano. Se puede apagar en Ajustes → Recordatorios → Clima.</li>
-  <li><strong>Pasos (opcional).</strong> Si la persona da el permiso de actividad física, la app cuenta los pasos de cada caminata con el contador de pasos del teléfono. Solo mientras hay una caminata en curso, y se guardan con la caminata.</li>
+  <li><strong>Pasos (opcional).</strong> Si la persona da el permiso de actividad física, la app cuenta los pasos de cada caminata con el contador de pasos del teléfono, y los usa también para medir mejor la distancia. Solo mientras hay una caminata en curso, y se guardan con la caminata.</li>
   <li><strong>Viajes (opcional).</strong> Si la persona elige un viaje "hasta una ciudad", la app toma una sola vez una ubicación aproximada (redondeada a unos 1 km) como punto de partida, para medir la distancia en línea recta. Se guarda en el teléfono junto con el destino elegido. La lista de ciudades viene dentro de la app: buscar una ciudad no consulta ningún servicio.</li>
   <li><strong>Datos de las caminatas.</strong> Fecha, duración, distancia, ritmo, desnivel, pasos, recorrido, esfuerzo percibido, plan de entrenamiento, metas, logros y mensajes personales que la persona escribe.</li>
   <li><strong>Audios (opcional).</strong> Audios cortos (de hasta 10 segundos) que la persona graba en la app o le pasa desde otra app, como WhatsApp, con "Compartir". Se guardan en el teléfono para que suenen durante las caminatas. No se envían a ningún lado.</li>
@@ -42,8 +42,9 @@
   <li><strong>Health Connect (opcional).</strong> Si la persona lo activa en Ajustes, cada caminata se guarda en Health Connect, el almacén de salud de Android. Se puede desactivar y revocar el permiso en cualquier momento desde Ajustes de Android.</li>
   <li><strong>Clima de Open-Meteo (opcional).</strong> Para mostrar el clima, la app consulta a Open-Meteo con la zona aproximada (redondeada a unos 1 km). No se envía el recorrido, ni el nombre, ni ningún otro dato. Esa consulta puede revelar la dirección IP del teléfono. Más información: <a href="https://open-meteo.com/en/terms">https://open-meteo.com/en/terms</a></li>
   <li><strong>Nombre de la zona del clima (opcional).</strong> Para mostrar de dónde es el clima ("en Caballito"), la app le pregunta el nombre de la zona al servicio de lugares de Android, con la misma zona aproximada (redondeada a unos 1 km). En la mayoría de los teléfonos ese servicio es de Google. Se pregunta solo cuando la zona cambia, y se apaga junto con el clima.</li>
-  <li><strong>Conexión entre teléfonos (opcional).</strong> "Caminar con alguien" conecta los dos teléfonos directo entre ellos con Nearby Connections, de los servicios de Google Play, por Bluetooth o wifi y sin pasar por internet. Mientras buscan, cada teléfono anuncia a los que están cerca su número al azar, el nombre con el que la app le habla y si le habla en femenino o en masculino. Ya conectados, se pasan solo lo necesario: cómo es su mascota, los kilómetros que van caminando y el recorrido que hacen entre los dos. No se pasan ubicaciones ni recorridos. Más información: <a href="https://developers.google.com/nearby/connections/overview">https://developers.google.com/nearby/connections/overview</a></li>
-  <li><strong>Voces.</strong> Las voces grabadas (Malena, Tomás y El Faraón) vienen dentro de la app y suenan desde el teléfono, sin conexión. Si la persona elige la voz del teléfono, los avisos los genera el motor de texto a voz que ya tiene el teléfono. En ningún caso se envía lo que dice la app.</li>
+  <li><strong>Conexión entre teléfonos (opcional).</strong> "Caminar con alguien" conecta los dos teléfonos directo entre ellos con Nearby Connections, de los servicios de Google Play, por Bluetooth o wifi y sin pasar por internet. Mientras buscan, cada teléfono anuncia a los que están cerca su número al azar, el nombre con el que la app le habla y si le habla en femenino o en masculino. Ya conectados, se pasan solo lo necesario: cómo es su mascota, si tiene la voz de la app prendida (para que hable uno solo por los dos), los kilómetros que van caminando y el recorrido que hacen entre los dos. No se pasan ubicaciones ni recorridos. Más información: <a href="https://developers.google.com/nearby/connections/overview">https://developers.google.com/nearby/connections/overview</a></li>
+  <li><strong>Voces.</strong> Las voces grabadas suenan desde el teléfono, sin conexión. Malena viene dentro de la app; Tomás y El Faraón se bajan de Google Play cuando la persona los elige. Si la persona elige la voz del teléfono, los avisos los genera el motor de texto a voz que ya tiene el teléfono. En ningún caso se envía lo que dice la app.</li>
+  <li><strong>Calificación en Google Play.</strong> Después de una buena caminata, puede aparecer la ventana de Google Play para calificar la app. Es opcional: la muestra Google, y lo que la persona escribe ahí va a Google Play.</li>
 </ul>
 <h2>Cómo compartir o sacar datos</h2>
 <p>La app solo comparte datos si la persona lo pide, y siempre es la persona quien elige adónde van:</p>
@@ -61,7 +62,7 @@
   <li><strong>Notificaciones:</strong> para el aviso de caminata en curso y los avisos que la persona active (recordatorio diario, resumen del domingo y resumen del mes).</li>
   <li><strong>Micrófono:</strong> solo para grabar un audio en "Mis audios", y se pide recién la primera vez que se toca "Grabar". La app no escucha ni graba en ningún otro momento. Para sumar audios compartidos desde otra app no hace falta este permiso.</li>
   <li><strong>Uso sin restricción de batería:</strong> la app lo pide una vez, y la persona puede aceptarlo o no. Sirve para que el teléfono no la frene durante una caminata con la pantalla apagada. No hace que la app use la ubicación fuera de las caminatas.</li>
-  <li><strong>Dispositivos cercanos (opcional):</strong> solo para "Caminar con alguien", para encontrar y conectarse con el teléfono de la otra persona. Se pide recién la primera vez que se toca "Buscar". En teléfonos con Android 11 o anterior, Android pide para esto el permiso de ubicación; la app no usa la ubicación para nada más en ese momento.</li>
+  <li><strong>Dispositivos cercanos (opcional):</strong> solo para "Caminar con alguien", para encontrar y conectarse con el teléfono de la otra persona. Se pide recién la primera vez que se abre "Caminar con alguien". En teléfonos con Android 11 o anterior, Android pide para esto el permiso de ubicación; la app no usa la ubicación para nada más en ese momento.</li>
   <li>La app <strong>no pide permiso para leer los contactos</strong>: para "Avisar que salí" usa el selector de Android, que solo le pasa el contacto elegido.</li>
 </ul>
 <h2>Cómo borrar los datos</h2>
